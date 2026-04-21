@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multiagent-retrieval"
+version = "0.1.0"
+description = "Proof-of-concept agentic retrieval pipeline (decomposition + per-intent classifier + category-routed Azure AI Search) built on Microsoft Agent Framework."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Matt Boutilier" }]
+dependencies = [
+    "agent-framework>=1.1.0",
+    "agent-framework-foundry>=1.1.0",
+    "azure-identity>=1.17",
+    "azure-search-documents>=11.5.0",
+    "pydantic>=2.6",
+    "python-dotenv>=1.0",
+    "typer>=0.12",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[project.scripts]
+multiagent-retrieval = "multiagent_retrieval.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
